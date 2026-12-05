@@ -1,0 +1,24 @@
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-meta">
+      <span class="lang-badge">{{ language() }}</span>
+      <span class="file-name">{{ title() }}</span>
+    </div>
+
+    <button type="button" class="copy-btn" (click)="copyCode()">
+      @if (copied()) {
+        Copied!
+      } @else {
+        Copy
+      }
+    </button>
+  </div>
+
+  <pre class="code-body"><code>{{ code() }}</code></pre>
+
+  <span class="sr-only" aria-live="polite">
+    @if (copied()) {
+      Code snippet copied to clipboard.
+    }
+  </span>
+</div>

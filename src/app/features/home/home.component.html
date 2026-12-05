@@ -1,0 +1,26 @@
+<app-hero-section [profile]="profile" />
+<app-about-section
+  [profile]="profile"
+  [certifications]="certifications"
+  [education]="education"
+/>
+<app-skills-section [skillGroups]="skillGroups" />
+<app-experience-section [experiences]="experiences" />
+<app-projects-section [projects]="projects" />
+
+<section id="knowledge" class="knowledge-section" aria-labelledby="knowledge-heading">
+  <h2 id="knowledge-heading" class="section-title">Technical Knowledge</h2>
+  <p class="section-subtitle">
+    Concise architectural patterns and code examples across Angular, RxJS, JavaScript, Java, REST APIs, and Security.
+  </p>
+
+  @defer (on viewport) {
+    <app-knowledge-section [topics]="knowledgeTopics" />
+  } @placeholder (minimum 150ms) {
+    <div class="defer-placeholder" aria-busy="true">
+      Loading interactive technical knowledge notes...
+    </div>
+  }
+</section>
+
+<app-contact-section [profile]="profile" />

@@ -1,0 +1,37 @@
+<section id="skills" class="skills-section" aria-labelledby="skills-heading">
+  <div class="section-header">
+    <div>
+      <h2 id="skills-heading" class="section-title">Technical Skills</h2>
+      <p class="section-subtitle">
+        Frontend-first expertise supported by Java, Spring Boot, databases, and enterprise tooling.
+      </p>
+    </div>
+
+    <div class="filter-bar" role="group" aria-label="Filter technical skills by category">
+      <button type="button" class="filter-btn" [class.active]="selectedCategory() === 'all'"
+        [attr.aria-pressed]="selectedCategory() === 'all'" (click)="selectCategory('all')">
+        All
+      </button>
+
+      @for (group of skillGroups(); track group.id) {
+      <button type="button" class="filter-btn" [class.active]="selectedCategory() === group.id"
+        [attr.aria-pressed]="selectedCategory() === group.id" (click)="selectCategory(group.id)">
+        {{ group.label }}
+      </button>
+      }
+    </div>
+  </div>
+
+  <div class="skills-grid">
+    @for (group of filteredGroups(); track group.id) {
+    <article class="skill-card">
+      <h3>{{ group.label }}</h3>
+      <ul class="skill-tags">
+        @for (item of group.items; track item) {
+        <li class="skill-tag">{{ item }}</li>
+        }
+      </ul>
+    </article>
+    }
+  </div>
+</section>

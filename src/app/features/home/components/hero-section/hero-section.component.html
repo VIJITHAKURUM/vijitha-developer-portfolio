@@ -1,0 +1,31 @@
+<section id="home" class="hero" aria-labelledby="hero-name">
+  <div class="hero-content">
+    <div class="hero-meta">
+      <span class="status-pill">{{ profile().availability }}</span>
+      <span class="experience-pill">{{ profile().totalExperience }} Experience</span>
+    </div>
+
+    <h1 id="hero-name" class="hero-title">
+      Hi, I'm <span class="highlight">{{ profile().fullName }}</span>
+    </h1>
+
+    <p class="hero-role">{{ profile().title }}</p>
+
+    <p class="hero-summary">
+      Building enterprise-grade web applications with Angular, TypeScript, RxJS, and NgRx,
+      backed by hands-on Java, Spring Boot, and REST API integration.
+    </p>
+
+    <p class="hero-locations">
+      <strong>Preferred Locations:</strong>&#32;
+      @for (city of profile().preferredLocations; track city; let isLast = $last) {
+        <span>{{ city }}@if (!isLast) {, }</span>
+      }
+    </p>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary" routerLink="/" fragment="projects">View Projects</a>
+      <a class="btn btn-secondary" routerLink="/" fragment="contact">Contact Me</a>
+    </div>
+  </div>
+</section>

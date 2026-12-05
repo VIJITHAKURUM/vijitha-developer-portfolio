@@ -1,0 +1,76 @@
+<section id="contact" class="contact-section" aria-labelledby="contact-heading">
+  <h2 id="contact-heading" class="section-title">Contact &amp; Resume</h2>
+  <p class="section-subtitle">
+    {{ profile().availability }} &middot; Open to {{ profile().title }} roles in&#32;
+    @for (city of profile().preferredLocations; track city; let isLast = $last) {
+      <span>{{ city }}@if (!isLast) {, }</span>
+    }.
+  </p>
+
+  <div class="contact-grid">
+    <div class="contact-card">
+      <h3>Direct Email</h3>
+      <p class="email-value">{{ profile().social.email }}</p>
+
+      <div class="card-actions">
+        <a class="btn btn-primary" [href]="'mailto:' + profile().social.email">
+          Send Email
+        </a>
+        <button type="button" class="btn btn-secondary" (click)="copyEmail()">
+          @if (copySuccess()) {
+            Copied!
+          } @else {
+            Copy Email
+          }
+        </button>
+      </div>
+
+      <p class="sr-only" aria-live="polite">
+        @if (copySuccess()) {
+          Email address copied to clipboard.
+        }
+      </p>
+    </div>
+
+    <div class="contact-card">
+      <h3>Profiles &amp; Resume</h3>
+      <ul class="social-links">
+        <li>
+          <a
+            [href]="profile().social.linkedin"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn Profile <span aria-hidden="true">&#8599;</span>
+          </a>
+        </li>
+        <li>
+          <a
+            [href]="profile().social.github"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub Profile <span aria-hidden="true">&#8599;</span>
+          </a>
+        </li>
+        <li>
+          <a
+            [href]="profile().social.resumePath"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View Resume (PDF) <span aria-hidden="true">&#8599;</span>
+          </a>
+        </li>
+        <li>
+          <a
+            [href]="profile().social.resumePath"
+            download="Vijitha_Chandrasekhar_Resume.pdf"
+          >
+            Download Resume (PDF) <span aria-hidden="true">&darr;</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,48 @@
+<article class="detail-page">
+  <a class="back-link" routerLink="/" fragment="projects">
+    <span aria-hidden="true">&larr;</span> Back to Projects
+  </a>
+
+  @if (project(); as item) {
+    <header class="detail-header">
+      <span class="domain-badge">{{ item.domain }}</span>
+      <h1>{{ item.name }} &mdash; {{ item.subtitle }}</h1>
+      <p class="detail-summary">{{ item.summary }}</p>
+    </header>
+
+    <section class="detail-card" aria-labelledby="stack-heading">
+      <h2 id="stack-heading">Technology Stack</h2>
+      <ul class="tech-list">
+        @for (tech of item.techStack; track $index) {
+          <li class="tech-pill">{{ tech }}</li>
+        }
+      </ul>
+    </section>
+
+    <section class="detail-card" aria-labelledby="highlights-heading">
+      <h2 id="highlights-heading">Key Contributions &amp; Workflows</h2>
+      <ul class="highlight-list">
+        @for (point of item.highlights; track $index) {
+          <li>{{ point }}</li>
+        }
+      </ul>
+    </section>
+
+    @if (otherProjects().length > 0) {
+      <aside class="related-bar" aria-label="Explore another project">
+        <span>Explore another project:</span>
+        @for (other of otherProjects(); track other.slug) {
+          <a class="related-link" [routerLink]="['/projects', other.slug]">
+            {{ other.name }} ({{ other.subtitle }}) &rarr;
+          </a>
+        }
+      </aside>
+    }
+  } @else {
+    <section class="not-found-card" aria-labelledby="missing-project-heading">
+      <h1 id="missing-project-heading">Project Not Found</h1>
+      <p>The requested project case study does not exist or may have moved.</p>
+      <a class="btn-home" routerLink="/" fragment="projects">Return to Portfolio Projects</a>
+    </section>
+  }
+</article>

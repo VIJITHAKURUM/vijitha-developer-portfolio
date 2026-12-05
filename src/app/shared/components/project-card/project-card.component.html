@@ -1,0 +1,20 @@
+<article class="project-card">
+  <div class="card-top">
+    <span class="domain-badge">{{ project().domain }}</span>
+    <h3>{{ project().name }}</h3>
+    <p class="project-subtitle">{{ project().subtitle }}</p>
+    <p class="project-summary">{{ project().summary }}</p>
+
+    <ul class="tech-list" aria-label="Technologies used">
+      @for (tech of project().techStack; track tech) {
+        <li class="tech-pill">{{ tech }}</li>
+      }
+    </ul>
+  </div>
+
+  <div class="card-actions">
+    <a class="case-study-link" [routerLink]="['/projects', project().slug]">
+      View Case Study <span aria-hidden="true">&rarr;</span>
+    </a>
+  </div>
+</article>

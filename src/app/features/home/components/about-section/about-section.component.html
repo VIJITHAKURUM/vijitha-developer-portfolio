@@ -1,0 +1,44 @@
+<section id="about" class="about-section" aria-labelledby="about-heading">
+  <h2 id="about-heading" class="section-title">About Me</h2>
+
+  <div class="about-grid">
+    <div class="about-card">
+      <h3>Professional Summary</h3>
+      <p class="summary-text">{{ profile().summary }}</p>
+
+      <h3 class="subsection-heading">Key Strengths</h3>
+      <ul class="strength-list">
+        @for (item of profile().highlights; track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+    </div>
+
+    <div class="about-side">
+      <div class="about-card">
+        <h3>Certifications</h3>
+        <ul class="cert-list">
+          @for (cert of certifications(); track cert.name) {
+            <li>
+              <span class="cert-name">{{ cert.name }}</span>
+              @if (cert.issuer) {
+                <span class="cert-issuer">{{ cert.issuer }}</span>
+              }
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div class="about-card">
+        <h3>Education</h3>
+        @for (edu of education(); track edu.degree + edu.year) {
+          <div class="education-item">
+            <p class="edu-degree">{{ edu.degree }} &mdash; {{ edu.field }}</p>
+            <p class="edu-institution">{{ edu.institution }}</p>
+            <p class="edu-year">Graduated {{ edu.year }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

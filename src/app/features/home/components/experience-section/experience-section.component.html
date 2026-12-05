@@ -1,0 +1,30 @@
+<section id="experience" class="experience-section" aria-labelledby="experience-heading">
+  <h2 id="experience-heading" class="section-title">Professional Experience</h2>
+  <p class="section-subtitle">
+    5+ years delivering enterprise Angular and Java/Spring Boot web applications.
+  </p>
+
+  <div class="timeline">
+    @for (exp of experiences(); track exp.id) {
+      <article class="timeline-item">
+        <div class="timeline-marker" aria-hidden="true"></div>
+
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <div>
+              <h3>{{ exp.role }}</h3>
+              <p class="company-name">{{ exp.company }} &middot; {{ exp.location }}</p>
+            </div>
+            <span class="period-badge">{{ exp.period }}</span>
+          </div>
+
+          <ul class="responsibility-list">
+            @for (bullet of exp.responsibilities; track bullet) {
+              <li>{{ bullet }}</li>
+            }
+          </ul>
+        </div>
+      </article>
+    }
+  </div>
+</section>

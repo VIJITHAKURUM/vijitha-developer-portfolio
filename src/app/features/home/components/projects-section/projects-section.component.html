@@ -1,0 +1,12 @@
+<section id="projects" class="projects-section" aria-labelledby="projects-heading">
+  <h2 id="projects-heading" class="section-title">Featured Enterprise Projects</h2>
+  <p class="section-subtitle">
+    Production platforms spanning logistics workflows, order management, and enterprise UI architecture.
+  </p>
+
+  <div class="projects-grid">
+    @for (project of projects(); track project.slug) {
+      <app-project-card [project]="project" />
+    }
+  </div>
+</section>

@@ -1,0 +1,29 @@
+<div class="tab-bar" role="tablist" aria-label="Technical knowledge topics">
+  @for (topic of topics(); track topic.id) {
+  <button type="button" role="tab" [id]="'tab-' + topic.id" class="tab-btn"
+    [class.active]="activeTopicId() === topic.id" [attr.aria-selected]="activeTopicId() === topic.id"
+    [attr.aria-controls]="'panel-' + topic.id" (click)="selectTopic(topic.id)">
+    {{ topic.label }}
+  </button>
+  }
+</div>
+
+@if (activeTopic(); as current) {
+<article class="knowledge-panel" role="tabpanel" [id]="'panel-' + current.id"
+  [attr.aria-labelledby]="'tab-' + current.id">
+  <div class="panel-details">
+    <h3>{{ current.title }}</h3>
+    <p class="panel-summary">{{ current.summary }}</p>
+
+    <ul class="key-points">
+      @for (point of current.keyPoints; track $index) {
+      <li>{{ point }}</li>
+      }
+    </ul>
+  </div>
+
+  <div class="panel-code">
+    <app-code-block [title]="current.codeTitle" [language]="current.language" [code]="current.code" />
+  </div>
+</article>
+}
