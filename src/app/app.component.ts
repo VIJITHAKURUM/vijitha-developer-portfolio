@@ -12,7 +12,8 @@ import { ThemeService } from './core/services/theme.service';
 export class AppComponent {
   private readonly themeService = inject(ThemeService);
 
-  readonly brandName = 'Vijitha';
+  readonly brandName = 'Vijitha Chandrasekhar';
+  readonly brandInitials = 'VC';
   readonly roleTitle = 'Lead Software Engineer';
   readonly currentYear = new Date().getFullYear();
   readonly theme = this.themeService.theme;

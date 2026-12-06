@@ -86,7 +86,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
       role: 'Lead Software Engineer',
       company: 'BONbLOC Technologies Private Limited',
       location: 'Chennai',
-      period: 'Apr 2026 – Current',
+      period: 'Apr 2026 – Sep 2026',
       responsibilities: [
         'Led development activities for the CarryEx Freight & Logistics Management Platform using Angular, TypeScript, Spring Boot, REST APIs, and PostgreSQL.',
         'Drove technical discussions, sprint planning, code reviews, feature delivery, and technical problem solving.',

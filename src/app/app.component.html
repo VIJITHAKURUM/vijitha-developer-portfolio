@@ -3,7 +3,13 @@
 <div class="app-shell">
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand-logo" routerLink="/" (click)="closeMenu()">{{ brandName }}</a>
+      <a class="brand-logo" routerLink="/" (click)="closeMenu()">
+        <span class="brand-monogram" aria-hidden="true">{{ brandInitials }}</span>
+        <span class="brand-text">
+          <span class="brand-name">{{ brandName }}</span>
+          <span class="brand-role">{{ roleTitle }}</span>
+        </span>
+      </a>
 
       <div class="header-controls">
         <nav
@@ -61,7 +67,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; {{ currentYear }} {{ brandName }} Chandrasekhar &mdash; Built with Angular 19 &amp; Pure SCSS</p>
+      <p>&copy; {{ currentYear }} {{ brandName }} &mdash; {{ roleTitle }}</p>
     </div>
   </footer>
 </div>

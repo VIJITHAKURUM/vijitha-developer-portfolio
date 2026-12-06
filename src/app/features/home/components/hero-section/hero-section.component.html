@@ -1,31 +1,81 @@
 <section id="home" class="hero" aria-labelledby="hero-name">
-  <div class="hero-content">
-    <div class="hero-meta">
-      <span class="status-pill">{{ profile().availability }}</span>
-      <span class="experience-pill">{{ profile().totalExperience }} Experience</span>
+  <div class="hero-grid">
+    <div class="hero-content">
+      <div class="hero-meta">
+        <span class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          {{ profile().availability }}
+        </span>
+        <span class="experience-pill">{{ profile().totalExperience }} Experience</span>
+      </div>
+
+      <h1 id="hero-name" class="hero-title">
+        {{ profile().fullName }}
+      </h1>
+
+      <p class="hero-role">{{ profile().title }}</p>
+
+      <p class="hero-summary">
+        Architecting enterprise web applications with Angular (7&ndash;19), TypeScript, RxJS, and
+        NgRx, backed by hands-on Java, Spring Boot, and REST API integration.
+      </p>
+
+      <p class="hero-locations">
+        <strong>Preferred Locations:</strong>
+        @for (city of profile().preferredLocations; track city; let isLast = $last) {
+          <span>{{ city }}@if (!isLast) {, }</span>
+        }
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" routerLink="/" fragment="projects">View Projects</a>
+        <a class="btn btn-secondary" routerLink="/" fragment="contact">Contact Me</a>
+        <a
+          class="btn btn-ghost"
+          [href]="profile().social.resumePath"
+          download="Vijitha_Chandrasekhar_Resume.pdf"
+        >
+          Download Resume <span aria-hidden="true">&darr;</span>
+        </a>
+      </div>
     </div>
 
-    <h1 id="hero-name" class="hero-title">
-      Hi, I'm <span class="highlight">{{ profile().fullName }}</span>
-    </h1>
+    <aside class="lead-snapshot" aria-label="Engineering Leadership Snapshot">
+      <div class="snapshot-header">
+        <span class="snapshot-eyebrow">Engineering Profile</span>
+        <span class="snapshot-badge">5+ Years</span>
+      </div>
 
-    <p class="hero-role">{{ profile().title }}</p>
-
-    <p class="hero-summary">
-      Building enterprise-grade web applications with Angular, TypeScript, RxJS, and NgRx,
-      backed by hands-on Java, Spring Boot, and REST API integration.
-    </p>
-
-    <p class="hero-locations">
-      <strong>Preferred Locations:</strong>&#32;
-      @for (city of profile().preferredLocations; track city; let isLast = $last) {
-        <span>{{ city }}@if (!isLast) {, }</span>
-      }
-    </p>
-
-    <div class="hero-actions">
-      <a class="btn btn-primary" routerLink="/" fragment="projects">View Projects</a>
-      <a class="btn btn-secondary" routerLink="/" fragment="contact">Contact Me</a>
-    </div>
+      <dl class="snapshot-list">
+        <div class="snapshot-row">
+          <dt>Most Recent Role</dt>
+          <dd>{{ profile().title }}</dd>
+        </div>
+        <div class="snapshot-row">
+          <dt>Organization</dt>
+          <dd>BONbLOC Technologies</dd>
+        </div>
+        <div class="snapshot-row">
+          <dt>Employment Period</dt>
+          <dd>June 2021 &ndash; September 2026</dd>
+        </div>
+        <div class="snapshot-row">
+          <dt>Availability</dt>
+          <dd>{{ profile().availability }}</dd>
+        </div>
+        <div class="snapshot-row">
+          <dt>Frontend Core</dt>
+          <dd>Angular (7&ndash;19) &middot; TypeScript &middot; NgRx &middot; RxJS</dd>
+        </div>
+        <div class="snapshot-row">
+          <dt>Backend &amp; Auth</dt>
+          <dd>Java &middot; Spring Boot &middot; Keycloak &middot; PostgreSQL</dd>
+        </div>
+        <div class="snapshot-row">
+          <dt>Flagship Systems</dt>
+          <dd>CarryEx Logistics &middot; McLane Modern OMS</dd>
+        </div>
+      </dl>
+    </aside>
   </div>
 </section>
