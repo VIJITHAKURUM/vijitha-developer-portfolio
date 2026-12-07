@@ -8,7 +8,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
     totalExperience: '5 Years 3 Months',
     availability: 'Immediate Joiner',
     location: 'Chittoor, Andhra Pradesh, India',
-    preferredLocations: ['Bangalore', 'Chennai', 'Hyderabad'],
+    preferredLocations: ['Chennai', 'Bangalore', 'Hyderabad'],
     summary:
       'Lead Software Engineer with 5+ years of experience developing enterprise web applications using Angular, TypeScript, Java, Spring Boot, and REST APIs. Strong expertise in Angular (7–19), NgRx, RxJS, Kendo UI, Angular Material, and enterprise UI architecture, with hands-on experience developing and integrating Java/Spring Boot backend services.',
     highlights: [
